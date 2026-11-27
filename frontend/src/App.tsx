@@ -1,46 +1,46 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react'
 
-type Status = "loading" | "ok" | "error";
+type Status = 'loading' | 'ok' | 'error'
 
 function App() {
-  const [status, setStatus] = useState<Status>("loading");
+  const [status, setStatus] = useState<Status>('loading')
 
   useEffect(() => {
     const checkHealth = async () => {
       try {
-        const apiUrl = import.meta.env.VITE_API_URL;
+        const apiUrl = import.meta.env.VITE_API_URL
 
-        const response = await fetch(`${apiUrl}/health`);
+        const response = await fetch(`${apiUrl}/health`)
 
         if (!response.ok) {
-          throw new Error("Health check failed");
+          throw new Error('Health check failed')
         }
 
-        const data = await response.json();
+        const data = await response.json()
 
-        if (data.api === "ok" && data.database === "ok") {
-          setStatus("ok");
-          return;
+        if (data.api === 'ok' && data.database === 'ok') {
+          setStatus('ok')
+          return
         }
 
-        setStatus("error");
+        setStatus('error')
       } catch {
-        setStatus("error");
+        setStatus('error')
       }
-    };
+    }
 
-    checkHealth();
-  }, []);
+    checkHealth()
+  }, [])
 
-  if (status === "loading") {
-    return <main>Verificando API...</main>;
+  if (status === 'loading') {
+    return <main>Verificando API...</main>
   }
 
-  if (status === "error") {
-    return <main>Erro ao conectar com a API.</main>;
+  if (status === 'error') {
+    return <main>Erro ao conectar com a API.</main>
   }
 
-  return <main>API OK · Banco OK</main>;
+  return <main>API OK · Banco OK</main>
 }
 
-export default App;
+export default App
