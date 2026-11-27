@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BetType {
+  SIMPLE
+  MULTIPLE
+}
+
+enum BetResult {
+  PENDING
+  GREEN
+  RED
+  HALF_GREEN
+  HALF_RED
+  VOID
+}
+
+enum BetSource {
+  MANUAL
+  CSV
+}
+
+model Bet {
+  id         String    @id @default(uuid())
+  event      String
+  selection  String
+  market     String
+  sport      String    @default("Futebol")
+  odds       Decimal   @db.Decimal(10, 4)
+  stake      Decimal   @db.Decimal(12, 2)
+  bookmaker  String
+  type       BetType
+  eventDate  DateTime
+  result     BetResult @default(PENDING)
+  profitLoss Decimal?  @db.Decimal(14, 4)
+  source     BetSource
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([eventDate])
+  @@index([result])
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
