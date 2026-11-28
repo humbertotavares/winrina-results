@@ -3,6 +3,7 @@ import express from "express";
 
 import { database } from "./config/database.js";
 import { authRouter } from "./routes/auth.routes.js";
+import { betRouter } from "./routes/bet.routes.js";
 
 export const app = express();
 
@@ -30,3 +31,4 @@ app.get("/health", async (_request, response) => {
 });
 
 app.use("/auth", authRouter);
+app.use("/bets", betRouter);
