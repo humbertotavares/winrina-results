@@ -66,3 +66,22 @@ export function findResolvedBets() {
     },
   });
 }
+
+export function insertCsvBet(data: CreateBetRecord) {
+  return prisma.bet.create({
+    data: {
+      event: data.event,
+      selection: data.selection,
+      market: data.market,
+      sport: data.sport,
+      odds: data.odds.toString(),
+      stake: data.stake.toFixed(2),
+      bookmaker: data.bookmaker,
+      type: data.type,
+      eventDate: data.eventDate,
+      result: data.result,
+      profitLoss: data.profitLoss === null ? null : data.profitLoss.toFixed(4),
+      source: "CSV",
+    },
+  });
+}
