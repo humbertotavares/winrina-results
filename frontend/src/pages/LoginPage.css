@@ -1,0 +1,40 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(420px, 100%);
+  padding: 32px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+}
+
+.login-card h1 {
+  margin-top: 0;
+}
+
+.login-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.login-card form {
+  display: grid;
+  gap: 12px;
+}
+
+.login-card input,
+.login-card button {
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+}
+
+.login-card button {
+  margin-top: 8px;
+  cursor: pointer;
+}
