@@ -26,3 +26,11 @@ export function insertManualBet(data: CreateBetRecord) {
     },
   });
 }
+
+export function findAllBets() {
+  return prisma.bet.findMany({
+    orderBy: {
+      eventDate: "desc",
+    },
+  });
+}

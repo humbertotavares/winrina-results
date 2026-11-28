@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 
 import { createManualBet } from "../services/create-manual-bet.js";
 import { parseCreateBetInput } from "../validation/create-bet.validation.js";
+import { listPublicBets } from "../services/list-public-bets.js";
 
 export async function createBet(request: Request, response: Response) {
   const validation = parseCreateBetInput(request.body);
@@ -31,6 +32,25 @@ export async function createBet(request: Request, response: Response) {
       error: {
         code: "INTERNAL_ERROR",
         message: "Não foi possível cadastrar a aposta.",
+      },
+    });
+  }
+}
+
+export async function listBets(_request: Request, response: Response) {
+  try {
+    const bets = await listPublicBets();
+
+    return response.status(200).json({
+      bets,
+    });
+  } catch (error) {
+    console.error("Failed to list bets:", error);
+
+    return response.status(500).json({
+      error: {
+        code: "INTERNAL_ERROR",
+        message: "Não foi possível consultar o histórico.",
       },
     });
   }
