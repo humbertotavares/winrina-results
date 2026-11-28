@@ -3,6 +3,8 @@ import type { Request, Response } from "express";
 import { createManualBet } from "../services/create-manual-bet.js";
 import { parseCreateBetInput } from "../validation/create-bet.validation.js";
 import { listPublicBets } from "../services/list-public-bets.js";
+import { updateBetResult } from "../services/update-bet-result.js";
+import { parseBetResultUpdate } from "../validation/update-bet-result.validation.js";
 
 export async function createBet(request: Request, response: Response) {
   const validation = parseCreateBetInput(request.body);
@@ -54,4 +56,34 @@ export async function listBets(_request: Request, response: Response) {
       },
     });
   }
+}
+
+export async function changeBetResult(request: Request<{ id: string }>, response: Response) {
+  const validation = parseBetResultUpdate(request.body);
+
+  if (!validation.success) {
+    return response.status(400).json({
+      error: {
+        code: "VALIDATION_ERROR",
+        message: validation.message,
+      },
+    });
+  }
+
+  const bet = await updateBetResult(request.params.id, validation.result);
+
+  if (!bet) {
+    return response.status(404).json({
+      error: {
+        code: "BET_NOT_FOUND",
+        message: "Aposta não encontrada.",
+      },
+    });
+  }
+
+  return response.status(200).json({
+    id: bet.id,
+    result: bet.result,
+    profitLoss: bet.profitLoss === null ? null : Number(bet.profitLoss),
+  });
 }

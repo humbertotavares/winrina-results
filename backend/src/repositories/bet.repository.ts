@@ -34,3 +34,19 @@ export function findAllBets() {
     },
   });
 }
+
+export function findBetById(id: string) {
+  return prisma.bet.findUnique({
+    where: { id },
+  });
+}
+
+export function updateBetResult(id: string, result: BetResult, profitLoss: number | null) {
+  return prisma.bet.update({
+    where: { id },
+    data: {
+      result,
+      profitLoss: profitLoss === null ? null : profitLoss.toFixed(4),
+    },
+  });
+}
