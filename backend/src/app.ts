@@ -4,11 +4,13 @@ import express from "express";
 import { database } from "./config/database.js";
 import { authRouter } from "./routes/auth.routes.js";
 import { betRouter } from "./routes/bet.routes.js";
+import { dashboardRouter } from "./routes/dashboard.routes.js";
 
 export const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use("/dashboard", dashboardRouter);
 
 app.get("/health", async (_request, response) => {
   try {

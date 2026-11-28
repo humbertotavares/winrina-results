@@ -50,3 +50,19 @@ export function updateBetResult(id: string, result: BetResult, profitLoss: numbe
     },
   });
 }
+
+export function findResolvedBets() {
+  return prisma.bet.findMany({
+    where: {
+      result: {
+        not: "PENDING",
+      },
+    },
+    select: {
+      odds: true,
+      stake: true,
+      result: true,
+      profitLoss: true,
+    },
+  });
+}
