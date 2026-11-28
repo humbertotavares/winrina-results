@@ -1,0 +1,140 @@
+openapi: 3.0.3
+
+info:
+  title: Winrina Results API
+  version: 1.0.0
+  description: API do MVP do Winrina Results.
+
+servers:
+  - url: http://localhost:3000
+    description: Ambiente local
+  - url: https://winrina-results.onrender.com
+    description: Produção
+
+paths:
+  /health:
+    get:
+      summary: Verifica a API e o banco
+      responses:
+        "200":
+          description: API e banco disponíveis
+
+  /auth/login:
+    post:
+      summary: Autentica o administrador
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Login realizado
+        "400":
+          description: Dados inválidos
+        "401":
+          description: Credenciais inválidas
+
+  /bets:
+    get:
+      summary: Retorna o histórico público de apostas
+      responses:
+        "200":
+          description: Histórico retornado
+
+    post:
+      summary: Cadastra uma aposta manualmente
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Aposta cadastrada
+        "400":
+          description: Dados inválidos
+        "401":
+          description: Não autenticado
+
+  /bets/{id}/result:
+    patch:
+      summary: Atualiza o resultado e recalcula o P/L
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [result]
+              properties:
+                result:
+                  type: string
+                  enum:
+                    - PENDING
+                    - GREEN
+                    - RED
+                    - HALF_GREEN
+                    - HALF_RED
+                    - VOID
+      responses:
+        "200":
+          description: Resultado atualizado
+        "400":
+          description: Resultado inválido
+        "401":
+          description: Não autenticado
+        "404":
+          description: Aposta não encontrada
+
+  /bets/import:
+    post:
+      summary: Importa apostas por CSV
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: Arquivo processado
+        "400":
+          description: Arquivo inválido
+        "401":
+          description: Não autenticado
+
+  /dashboard:
+    get:
+      summary: Retorna indicadores globais de desempenho
+      responses:
+        "200":
+          description: Indicadores calculados
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
