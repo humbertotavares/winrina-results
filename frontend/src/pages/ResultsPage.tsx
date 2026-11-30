@@ -9,30 +9,41 @@ import './ResultsPage.css'
 
 type PageStatus = 'loading' | 'success' | 'error'
 
+const resultLabels: Record<BetResult, string> = {
+  PENDING: 'Pendente',
+  GREEN: 'Green',
+  RED: 'Red',
+  HALF_GREEN: 'Half Green',
+  HALF_RED: 'Half Red',
+  VOID: 'Void',
+}
+
 function formatNumber(value: number) {
   return new Intl.NumberFormat('pt-BR', {
+    minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(value)
 }
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat('pt-BR', {
-    dateStyle: 'short',
-    timeStyle: 'short',
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
   }).format(new Date(value))
 }
 
-function formatResult(result: BetResult) {
-  const labels: Record<BetResult, string> = {
-    PENDING: 'Pendente',
-    GREEN: 'Green',
-    RED: 'Red',
-    HALF_GREEN: 'Half Green',
-    HALF_RED: 'Half Red',
-    VOID: 'Void',
+function getResultClass(result: BetResult) {
+  return `result-badge result-${result.toLowerCase().replace('_', '-')}`
+}
+
+function getProfitClass(value: number | null) {
+  if (value === null || value === 0) {
+    return 'profit-neutral'
   }
 
-  return labels[result]
+  return value > 0 ? 'profit-positive' : 'profit-negative'
 }
 
 export function ResultsPage() {
@@ -57,95 +68,180 @@ export function ResultsPage() {
   }, [])
 
   if (status === 'loading') {
-    return <main className="page-state">Carregando resultados...</main>
+    return (
+      <main className="page-feedback">
+        <div className="loading-indicator" />
+        <p>Carregando resultados...</p>
+      </main>
+    )
   }
 
   if (status === 'error' || !dashboard) {
-    return <main className="page-state">Não foi possível carregar os resultados.</main>
+    return (
+      <main className="page-feedback">
+        <strong>Não foi possível carregar os resultados.</strong>
+        <p>Tente novamente em alguns instantes.</p>
+      </main>
+    )
   }
 
   return (
-    <main className="results-page">
-      <header className="results-header">
-        <p className="eyebrow">WINRINA LAB</p>
-        <h1>Resultados</h1>
-        <p>Histórico público e indicadores de desempenho.</p>
+    <div className="results-shell">
+      <header className="site-header">
+        <a className="wordmark" href="/resultados">
+          WINRINA
+        </a>
       </header>
 
-      <section className="metrics-grid" aria-label="Indicadores de desempenho">
-        <article className="metric-card">
-          <span>P/L</span>
-          <strong>{formatNumber(dashboard.profitLoss)}u</strong>
-        </article>
+      <main className="results-page">
+        <section className="metrics-grid" aria-label="Indicadores de desempenho">
+          <article className="metric-card metric-card-highlight">
+            <div className="metric-heading">
+              <span>P/L TOTAL</span>
+              <span className="metric-accent">↗</span>
+            </div>
 
-        <article className="metric-card">
-          <span>ROI</span>
-          <strong>{formatNumber(dashboard.roi)}%</strong>
-        </article>
+            <strong className={`metric-value ${getProfitClass(dashboard.profitLoss)}`}>
+              {dashboard.profitLoss > 0 ? '+' : ''}
+              {formatNumber(dashboard.profitLoss)}u
+            </strong>
 
-        <article className="metric-card">
-          <span>Progressão</span>
-          <strong>{formatNumber(dashboard.progression)}%</strong>
-        </article>
+            <small>Lucro acumulado</small>
+          </article>
 
-        <article className="metric-card">
-          <span>Win rate</span>
-          <strong>{formatNumber(dashboard.winRate)}%</strong>
-        </article>
+          <article className="metric-card">
+            <div className="metric-heading">
+              <span>ROI</span>
+              <span className="metric-info">i</span>
+            </div>
 
-        <article className="metric-card">
-          <span>Odd média</span>
-          <strong>{formatNumber(dashboard.averageOdds)}</strong>
-        </article>
+            <strong className="metric-value metric-orange">
+              {dashboard.roi > 0 ? '+' : ''}
+              {formatNumber(dashboard.roi)}%
+            </strong>
 
-        <article className="metric-card">
-          <span>Apostas</span>
-          <strong>{dashboard.totalBets}</strong>
-        </article>
-      </section>
+            <small>Retorno sobre a stake</small>
+          </article>
 
-      <section className="history-section">
-        <div>
-          <p className="eyebrow">HISTÓRICO</p>
-          <h2>Apostas</h2>
-        </div>
+          <article className="metric-card">
+            <div className="metric-heading">
+              <span>WIN RATE</span>
+            </div>
 
-        {bets.length === 0 ? (
-          <p className="empty-state">Nenhuma aposta registrada.</p>
-        ) : (
-          <div className="table-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th>Evento</th>
-                  <th>Seleção</th>
-                  <th>Mercado</th>
-                  <th>Odd</th>
-                  <th>Stake</th>
-                  <th>Resultado</th>
-                  <th>P/L</th>
-                  <th>Data</th>
-                </tr>
-              </thead>
+            <strong className="metric-value">{formatNumber(dashboard.winRate)}%</strong>
 
-              <tbody>
-                {bets.map((bet) => (
-                  <tr key={bet.id}>
-                    <td>{bet.event}</td>
-                    <td>{bet.selection}</td>
-                    <td>{bet.market}</td>
-                    <td>{formatNumber(bet.odds)}</td>
-                    <td>{formatNumber(bet.stake)}u</td>
-                    <td>{formatResult(bet.result)}</td>
-                    <td>{bet.profitLoss === null ? '—' : `${formatNumber(bet.profitLoss)}u`}</td>
-                    <td>{formatDate(bet.eventDate)}</td>
+            <small>Taxa de acerto</small>
+          </article>
+
+          <article className="metric-card">
+            <div className="metric-heading">
+              <span>PROGRESSÃO</span>
+            </div>
+
+            <strong className="metric-value">{formatNumber(dashboard.progression)}%</strong>
+
+            <small>Meta de 150u</small>
+          </article>
+
+          <article className="metric-card">
+            <div className="metric-heading">
+              <span>ODD MÉDIA</span>
+            </div>
+
+            <strong className="metric-value">{formatNumber(dashboard.averageOdds)}</strong>
+
+            <small>Média das odds</small>
+          </article>
+
+          <article className="metric-card">
+            <div className="metric-heading">
+              <span>APOSTAS</span>
+            </div>
+
+            <strong className="metric-value">{dashboard.totalBets}</strong>
+
+            <small>Apostas resolvidas</small>
+          </article>
+        </section>
+
+        <section className="history-panel">
+          <header className="history-header">
+            <div>
+              <h1>Histórico de apostas</h1>
+
+              <p>Todas as apostas registradas e seus respectivos resultados.</p>
+            </div>
+          </header>
+
+          {bets.length === 0 ? (
+            <div className="empty-state">
+              <strong>Nenhuma aposta registrada</strong>
+
+              <p>As apostas cadastradas na plataforma aparecerão aqui.</p>
+            </div>
+          ) : (
+            <div className="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Evento</th>
+                    <th>Seleção</th>
+                    <th>Mercado</th>
+                    <th>Casa</th>
+                    <th>Odd</th>
+                    <th>Stake</th>
+                    <th>Resultado</th>
+                    <th>P/L</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-    </main>
+                </thead>
+
+                <tbody>
+                  {bets.map((bet) => (
+                    <tr key={bet.id}>
+                      <td className="date-cell">{formatDate(bet.eventDate)}</td>
+
+                      <td>
+                        <div className="event-cell">
+                          <strong>{bet.event}</strong>
+                          <span>{bet.sport}</span>
+                        </div>
+                      </td>
+
+                      <td className="selection-cell">{bet.selection}</td>
+
+                      <td>{bet.market}</td>
+
+                      <td>{bet.bookmaker}</td>
+
+                      <td className="numeric-cell">{formatNumber(bet.odds)}</td>
+
+                      <td className="numeric-cell">{formatNumber(bet.stake)}u</td>
+
+                      <td>
+                        <span className={getResultClass(bet.result)}>
+                          {resultLabels[bet.result]}
+                        </span>
+                      </td>
+
+                      <td className={`numeric-cell profit-cell ${getProfitClass(bet.profitLoss)}`}>
+                        {bet.profitLoss === null
+                          ? '—'
+                          : `${bet.profitLoss > 0 ? '+' : ''}${formatNumber(bet.profitLoss)}u`}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <footer className="results-footer">
+          <span>WINRINA</span>
+          <span>Performance transparente.</span>
+        </footer>
+      </main>
+    </div>
   )
 }

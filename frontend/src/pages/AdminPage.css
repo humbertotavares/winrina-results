@@ -1,0 +1,763 @@
+.admin-shell {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(circle at 4% -10%, rgba(255, 116, 23, 0.12), transparent 28%),
+    radial-gradient(circle at 96% 4%, rgba(255, 116, 23, 0.075), transparent 24%),
+    linear-gradient(180deg, #0b0c11 0%, #08090d 100%);
+
+  color: #f5f6f8;
+}
+
+/* Header */
+
+.admin-header {
+  width: min(1440px, calc(100% - 80px));
+  height: 88px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 0 auto;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.admin-wordmark {
+  color: #fff;
+
+  font-size: 27px;
+  font-style: italic;
+  font-weight: 780;
+
+  letter-spacing: 0.07em;
+
+  text-decoration: none;
+
+  transform: skew(-5deg);
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+}
+
+.admin-header-actions span {
+  color: #626875;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.07em;
+}
+
+.admin-header-actions button {
+  min-height: 38px;
+
+  padding: 0 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.035);
+  color: #a7abb4;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.admin-header-actions button:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f6f8;
+}
+
+/* Page */
+
+.admin-page {
+  width: min(1440px, calc(100% - 80px));
+
+  margin: 0 auto;
+
+  padding: 42px 0 50px;
+}
+
+.admin-intro {
+  margin-bottom: 30px;
+}
+
+.admin-intro > p {
+  margin: 0 0 8px;
+
+  color: #ff7417;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+.admin-intro h1 {
+  margin: 0;
+
+  color: #f7f7f8;
+
+  font-size: 32px;
+  font-weight: 760;
+
+  letter-spacing: -0.035em;
+}
+
+.admin-intro > span {
+  display: block;
+
+  margin-top: 8px;
+
+  color: #626875;
+
+  font-size: 12px;
+}
+
+/* Feedback */
+
+.admin-feedback {
+  margin-bottom: 18px;
+
+  padding: 13px 15px;
+
+  border: 1px solid;
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.admin-feedback-error {
+  border-color: rgba(255, 81, 91, 0.16);
+
+  background: rgba(255, 81, 91, 0.08);
+  color: #ff737b;
+}
+
+.admin-feedback-success {
+  border-color: rgba(53, 215, 111, 0.16);
+
+  background: rgba(53, 215, 111, 0.08);
+  color: #5cdf89;
+}
+
+/* Top grid */
+
+.admin-top-grid {
+  display: grid;
+
+  grid-template-columns: minmax(0, 2fr) minmax(310px, 0.8fr);
+
+  gap: 16px;
+
+  margin-bottom: 16px;
+}
+
+/* Panels */
+
+.admin-panel {
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 14px;
+
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.022), transparent 45%), rgba(14, 16, 21, 0.87);
+
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.015);
+}
+
+.admin-panel-header {
+  padding: 22px 24px 18px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.admin-panel-kicker {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #ff7417;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.11em;
+}
+
+.admin-panel-header h2,
+.admin-management-header h2 {
+  margin: 0;
+
+  color: #f5f6f8;
+
+  font-size: 19px;
+  font-weight: 720;
+
+  letter-spacing: -0.02em;
+}
+
+.admin-panel-description {
+  margin: 20px 24px 0;
+
+  color: #626875;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Form */
+
+.admin-form {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 17px;
+
+  padding: 22px 24px 24px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.admin-field-wide {
+  grid-column: 1 / -1;
+}
+
+.admin-field label {
+  color: #858a95;
+
+  font-size: 10px;
+  font-weight: 650;
+
+  letter-spacing: 0.02em;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-bet-actions select {
+  width: 100%;
+  min-height: 42px;
+
+  padding: 0 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 9px;
+
+  outline: none;
+
+  background: #101219;
+  color: #e8e9ec;
+
+  font-size: 12px;
+
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+}
+
+.admin-field input::placeholder {
+  color: #484d57;
+}
+
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-bet-actions select:focus {
+  border-color: rgba(255, 116, 23, 0.55);
+
+  background: #12141b;
+
+  box-shadow: 0 0 0 3px rgba(255, 116, 23, 0.07);
+}
+
+.admin-primary-button,
+.admin-secondary-button {
+  min-height: 42px;
+
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.admin-primary-button {
+  border: 1px solid #ff7417;
+
+  background: #ff7417;
+  color: white;
+
+  box-shadow: 0 8px 24px rgba(255, 116, 23, 0.12);
+}
+
+.admin-primary-button:hover {
+  background: #ff8129;
+
+  transform: translateY(-1px);
+}
+
+.admin-secondary-button {
+  padding: 0 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  background: rgba(255, 255, 255, 0.035);
+  color: #d1d3d8;
+}
+
+.admin-secondary-button:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.admin-primary-button:disabled,
+.admin-secondary-button:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.45;
+
+  transform: none;
+}
+
+/* CSV */
+
+.admin-import-panel {
+  align-self: start;
+}
+
+.admin-csv-form {
+  display: grid;
+
+  gap: 12px;
+
+  padding: 20px 24px 24px;
+}
+
+.admin-file-input {
+  min-height: 162px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 22px;
+
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 116, 23, 0.07), transparent 50%),
+    rgba(255, 255, 255, 0.018);
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.admin-file-input:hover {
+  border-color: rgba(255, 116, 23, 0.4);
+
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 116, 23, 0.1), transparent 50%),
+    rgba(255, 255, 255, 0.026);
+}
+
+.admin-file-input input {
+  display: none;
+}
+
+.admin-file-icon {
+  width: 30px;
+  height: 30px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 2px;
+
+  border: 1px solid rgba(255, 116, 23, 0.2);
+  border-radius: 50%;
+
+  background: rgba(255, 116, 23, 0.08);
+  color: #ff7417;
+
+  font-size: 16px;
+}
+
+.admin-file-input strong {
+  max-width: 100%;
+
+  overflow: hidden;
+
+  color: #dfe1e5;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-file-input small {
+  color: #555b65;
+
+  font-size: 10px;
+}
+
+.admin-import-result {
+  margin: 0 24px 24px;
+
+  padding: 12px 13px;
+
+  border: 1px solid rgba(53, 215, 111, 0.14);
+  border-radius: 9px;
+
+  background: rgba(53, 215, 111, 0.065);
+  color: #65dc8e;
+
+  font-size: 11px;
+}
+
+/* Management */
+
+.admin-management-panel {
+  margin-top: 0;
+}
+
+.admin-management-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding: 22px 24px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.admin-management-header p {
+  margin: 6px 0 0;
+
+  color: #626875;
+
+  font-size: 11px;
+}
+
+.admin-bet-count {
+  padding: 7px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.03);
+  color: #777d89;
+
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.admin-bet-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-bet-row {
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  padding: 15px 24px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+
+  transition: background 120ms ease;
+}
+
+.admin-bet-row:first-child {
+  border-top: none;
+}
+
+.admin-bet-row:hover {
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.admin-bet-main {
+  min-width: 0;
+
+  flex: 1;
+}
+
+.admin-bet-title {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 6px;
+}
+
+.admin-bet-title > strong {
+  overflow: hidden;
+
+  color: #eceef1;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-bet-meta {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px 14px;
+}
+
+.admin-bet-meta span {
+  color: #626875;
+
+  font-size: 10px;
+}
+
+.admin-bet-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.admin-bet-actions select {
+  min-width: 150px;
+}
+
+.admin-result {
+  display: inline-flex;
+
+  padding: 4px 7px;
+
+  border: 1px solid transparent;
+  border-radius: 999px;
+
+  font-size: 9px;
+  font-weight: 750;
+
+  white-space: nowrap;
+}
+
+.admin-result-green {
+  border-color: rgba(53, 215, 111, 0.18);
+
+  background: rgba(53, 215, 111, 0.1);
+  color: #35d76f;
+}
+
+.admin-result-red {
+  border-color: rgba(255, 81, 91, 0.18);
+
+  background: rgba(255, 81, 91, 0.1);
+  color: #ff626b;
+}
+
+.admin-result-half-green {
+  border-color: rgba(53, 215, 111, 0.14);
+
+  background: rgba(53, 215, 111, 0.06);
+  color: #79e39c;
+}
+
+.admin-result-half-red {
+  border-color: rgba(255, 81, 91, 0.14);
+
+  background: rgba(255, 81, 91, 0.06);
+  color: #ff8b91;
+}
+
+.admin-result-pending {
+  border-color: rgba(238, 184, 45, 0.16);
+
+  background: rgba(238, 184, 45, 0.09);
+  color: #eeb82d;
+}
+
+.admin-result-void {
+  border-color: rgba(255, 255, 255, 0.08);
+
+  background: rgba(255, 255, 255, 0.045);
+  color: #959aa5;
+}
+
+.admin-empty {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  padding: 60px 24px;
+
+  text-align: center;
+}
+
+.admin-empty strong {
+  color: #d9dbe0;
+
+  font-size: 12px;
+}
+
+.admin-empty span {
+  color: #565b65;
+
+  font-size: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .admin-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-import-panel {
+    align-self: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-header,
+  .admin-page {
+    width: calc(100% - 32px);
+  }
+
+  .admin-header {
+    height: 72px;
+  }
+
+  .admin-wordmark {
+    font-size: 23px;
+  }
+
+  .admin-header-actions > span {
+    display: none;
+  }
+
+  .admin-page {
+    padding-top: 30px;
+  }
+
+  .admin-intro h1 {
+    font-size: 27px;
+  }
+
+  .admin-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-field-wide {
+    grid-column: auto;
+  }
+
+  .admin-management-header {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 14px;
+  }
+
+  .admin-bet-row {
+    align-items: stretch;
+    flex-direction: column;
+
+    gap: 14px;
+  }
+
+  .admin-bet-actions {
+    align-items: stretch;
+  }
+
+  .admin-bet-actions select,
+  .admin-bet-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-header,
+  .admin-page {
+    width: calc(100% - 24px);
+  }
+
+  .admin-panel-header,
+  .admin-form,
+  .admin-csv-form,
+  .admin-management-header,
+  .admin-bet-row {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .admin-panel-description {
+    margin-right: 18px;
+    margin-left: 18px;
+  }
+
+  .admin-import-result {
+    margin-right: 18px;
+    margin-left: 18px;
+  }
+
+  .admin-bet-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-bet-actions {
+    flex-direction: column;
+  }
+
+  .admin-bet-actions select {
+    width: 100%;
+  }
+}

@@ -32,39 +32,64 @@ export function LoginPage() {
   }
 
   return (
-    <main className="login-page">
-      <section className="login-card">
-        <p className="login-eyebrow">WINRINA RESULTS</p>
-        <h1>Área administrativa</h1>
+    <div className="login-shell">
+      <header className="login-header">
+        <a className="login-wordmark" href="/resultados">
+          WINRINA
+        </a>
+      </header>
 
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="email">E-mail</label>
+      <main className="login-page">
+        <section className="login-card">
+          <div className="login-card-header">
+            <span className="login-kicker">ADMINISTRAÇÃO</span>
 
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
+            <h1>Acessar painel</h1>
 
-          <label htmlFor="password">Senha</label>
+            <p>Entre com suas credenciais para gerenciar as apostas.</p>
+          </div>
 
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
+          <form className="login-form" onSubmit={handleSubmit}>
+            <div className="login-field">
+              <label htmlFor="email">E-mail</label>
 
-          {error && <p role="alert">{error}</p>}
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="admin@winrina.test"
+                autoComplete="email"
+                required
+              />
+            </div>
 
-          <button type="submit" disabled={loading}>
-            {loading ? 'Entrando...' : 'Entrar'}
-          </button>
-        </form>
-      </section>
-    </main>
+            <div className="login-field">
+              <label htmlFor="password">Senha</label>
+
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Sua senha"
+                autoComplete="current-password"
+                required
+              />
+            </div>
+
+            {error && (
+              <div className="login-error" role="alert">
+                {error}
+              </div>
+            )}
+
+            <button className="login-button" type="submit" disabled={loading}>
+              {loading ? 'Entrando...' : 'Entrar'}
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
   )
 }

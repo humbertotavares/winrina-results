@@ -5,6 +5,8 @@ import { logout } from '../services/auth.service'
 import { createBet, getBets, importBetsCsv, updateBetResult } from '../services/bets.service'
 import type { Bet, BetResult, BetType } from '../types/bet'
 
+import './AdminPage.css'
+
 const initialForm = {
   event: '',
   selection: '',
@@ -27,10 +29,15 @@ const resultOptions: { value: BetResult; label: string }[] = [
   { value: 'VOID', label: 'Void' },
 ]
 
+function resultClass(result: BetResult) {
+  return `admin-result admin-result-${result.toLowerCase().replace('_', '-')}`
+}
+
 export function AdminPage() {
   const navigate = useNavigate()
 
   const [form, setForm] = useState(initialForm)
+
   const [bets, setBets] = useState<Bet[]>([])
   const [selectedResults, setSelectedResults] = useState<Record<string, BetResult>>({})
 
@@ -174,175 +181,155 @@ export function AdminPage() {
   }
 
   return (
-    <main>
-      <header>
-        <h1>Administração</h1>
+    <div className="admin-shell">
+      <header className="admin-header">
+        <a className="admin-wordmark" href="/resultados">
+          WINRINA
+        </a>
 
-        <button type="button" onClick={handleLogout}>
-          Sair
-        </button>
+        <div className="admin-header-actions">
+          <span>Área administrativa</span>
+
+          <button type="button" onClick={handleLogout}>
+            Sair
+          </button>
+        </div>
       </header>
 
-      <section>
-        <h2>Nova aposta</h2>
+      <main className="admin-page">
+        <section className="admin-intro">
+          <p>PAINEL ADMINISTRATIVO</p>
+          <h1>Gerenciar apostas</h1>
+          <span>Cadastre novas apostas, importe arquivos CSV e liquide resultados.</span>
+        </section>
 
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="event">Evento</label>
+        {error && (
+          <div className="admin-feedback admin-feedback-error" role="alert">
+            {error}
+          </div>
+        )}
 
-          <input
-            id="event"
-            value={form.event}
-            onChange={(event) => updateField('event', event.target.value)}
-            required
-          />
+        {success && <div className="admin-feedback admin-feedback-success">{success}</div>}
 
-          <label htmlFor="selection">Seleção</label>
+        <div className="admin-top-grid">
+          <section className="admin-panel">
+            <header className="admin-panel-header">
+              <div>
+                <span className="admin-panel-kicker">CADASTRO MANUAL</span>
+                <h2>Nova aposta</h2>
+              </div>
+            </header>
 
-          <input
-            id="selection"
-            value={form.selection}
-            onChange={(event) => updateField('selection', event.target.value)}
-            required
-          />
+            <form className="admin-form" onSubmit={handleSubmit}>
+              <div className="admin-field admin-field-wide">
+                <label htmlFor="event">Evento</label>
 
-          <label htmlFor="market">Mercado</label>
+                <input
+                  id="event"
+                  value={form.event}
+                  onChange={(event) => updateField('event', event.target.value)}
+                  placeholder="Ex.: Flamengo x Palmeiras"
+                  required
+                />
+              </div>
 
-          <input
-            id="market"
-            value={form.market}
-            onChange={(event) => updateField('market', event.target.value)}
-            required
-          />
+              <div className="admin-field">
+                <label htmlFor="selection">Seleção</label>
 
-          <label htmlFor="sport">Esporte</label>
+                <input
+                  id="selection"
+                  value={form.selection}
+                  onChange={(event) => updateField('selection', event.target.value)}
+                  placeholder="Ex.: Flamengo"
+                  required
+                />
+              </div>
 
-          <input
-            id="sport"
-            value={form.sport}
-            onChange={(event) => updateField('sport', event.target.value)}
-            required
-          />
+              <div className="admin-field">
+                <label htmlFor="market">Mercado</label>
 
-          <label htmlFor="odds">Odd</label>
+                <input
+                  id="market"
+                  value={form.market}
+                  onChange={(event) => updateField('market', event.target.value)}
+                  placeholder="Ex.: Moneyline"
+                  required
+                />
+              </div>
 
-          <input
-            id="odds"
-            type="number"
-            min="1.01"
-            step="0.01"
-            value={form.odds}
-            onChange={(event) => updateField('odds', event.target.value)}
-            required
-          />
+              <div className="admin-field">
+                <label htmlFor="sport">Esporte</label>
 
-          <label htmlFor="stake">Stake</label>
+                <input
+                  id="sport"
+                  value={form.sport}
+                  onChange={(event) => updateField('sport', event.target.value)}
+                  required
+                />
+              </div>
 
-          <input
-            id="stake"
-            type="number"
-            min="0.01"
-            step="0.01"
-            value={form.stake}
-            onChange={(event) => updateField('stake', event.target.value)}
-            required
-          />
+              <div className="admin-field">
+                <label htmlFor="bookmaker">Casa</label>
 
-          <label htmlFor="bookmaker">Casa</label>
+                <input
+                  id="bookmaker"
+                  value={form.bookmaker}
+                  onChange={(event) => updateField('bookmaker', event.target.value)}
+                  placeholder="Ex.: Bet365"
+                  required
+                />
+              </div>
 
-          <input
-            id="bookmaker"
-            value={form.bookmaker}
-            onChange={(event) => updateField('bookmaker', event.target.value)}
-            required
-          />
+              <div className="admin-field">
+                <label htmlFor="odds">Odd</label>
 
-          <label htmlFor="type">Tipo</label>
+                <input
+                  id="odds"
+                  type="number"
+                  min="1.01"
+                  step="0.01"
+                  value={form.odds}
+                  onChange={(event) => updateField('odds', event.target.value)}
+                  placeholder="1.90"
+                  required
+                />
+              </div>
 
-          <select
-            id="type"
-            value={form.type}
-            onChange={(event) => updateField('type', event.target.value)}
-          >
-            <option value="SIMPLE">Simples</option>
-            <option value="MULTIPLE">Múltipla</option>
-          </select>
+              <div className="admin-field">
+                <label htmlFor="stake">Stake</label>
 
-          <label htmlFor="eventDate">Data do evento</label>
+                <input
+                  id="stake"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  value={form.stake}
+                  onChange={(event) => updateField('stake', event.target.value)}
+                  placeholder="1"
+                  required
+                />
+              </div>
 
-          <input
-            id="eventDate"
-            type="datetime-local"
-            value={form.eventDate}
-            onChange={(event) => updateField('eventDate', event.target.value)}
-            required
-          />
-
-          <label htmlFor="result">Resultado</label>
-
-          <select
-            id="result"
-            value={form.result}
-            onChange={(event) => updateField('result', event.target.value)}
-          >
-            {resultOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-
-          <button type="submit" disabled={loading}>
-            {loading ? 'Cadastrando...' : 'Cadastrar aposta'}
-          </button>
-        </form>
-      </section>
-
-      <section>
-        <h2>Importar CSV</h2>
-
-        <form onSubmit={handleCsvImport}>
-          <label htmlFor="csvFile">Arquivo CSV</label>
-
-          <input
-            id="csvFile"
-            type="file"
-            accept=".csv,text/csv"
-            onChange={(event) => {
-              setCsvFile(event.target.files?.[0] ?? null)
-            }}
-          />
-
-          <button type="submit" disabled={importing || !csvFile}>
-            {importing ? 'Importando...' : 'Importar apostas'}
-          </button>
-        </form>
-
-        {importResult && <p>{importResult}</p>}
-      </section>
-
-      <section>
-        <h2>Gerenciar resultados</h2>
-
-        {bets.length === 0 ? (
-          <p>Nenhuma aposta registrada.</p>
-        ) : (
-          <div>
-            {bets.map((bet) => (
-              <article key={bet.id}>
-                <strong>{bet.event}</strong>
-
-                <p>
-                  {bet.selection} · Odd {bet.odds} · Stake {bet.stake}u
-                </p>
+              <div className="admin-field">
+                <label htmlFor="type">Tipo</label>
 
                 <select
-                  value={selectedResults[bet.id] ?? bet.result}
-                  onChange={(event) =>
-                    setSelectedResults((current) => ({
-                      ...current,
-                      [bet.id]: event.target.value as BetResult,
-                    }))
-                  }
+                  id="type"
+                  value={form.type}
+                  onChange={(event) => updateField('type', event.target.value)}
+                >
+                  <option value="SIMPLE">Simples</option>
+                  <option value="MULTIPLE">Múltipla</option>
+                </select>
+              </div>
+
+              <div className="admin-field">
+                <label htmlFor="result">Resultado</label>
+
+                <select
+                  id="result"
+                  value={form.result}
+                  onChange={(event) => updateField('result', event.target.value)}
                 >
                   {resultOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -350,22 +337,145 @@ export function AdminPage() {
                     </option>
                   ))}
                 </select>
+              </div>
 
-                <button
-                  type="button"
-                  disabled={updatingId === bet.id}
-                  onClick={() => handleUpdateResult(bet.id)}
-                >
-                  {updatingId === bet.id ? 'Atualizando...' : 'Salvar resultado'}
-                </button>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+              <div className="admin-field admin-field-wide">
+                <label htmlFor="eventDate">Data do evento</label>
 
-      {error && <p role="alert">{error}</p>}
-      {success && <p>{success}</p>}
-    </main>
+                <input
+                  id="eventDate"
+                  type="datetime-local"
+                  value={form.eventDate}
+                  onChange={(event) => updateField('eventDate', event.target.value)}
+                  required
+                />
+              </div>
+
+              <button
+                className="admin-primary-button admin-field-wide"
+                type="submit"
+                disabled={loading}
+              >
+                {loading ? 'Cadastrando...' : 'Cadastrar aposta'}
+              </button>
+            </form>
+          </section>
+
+          <section className="admin-panel admin-import-panel">
+            <header className="admin-panel-header">
+              <div>
+                <span className="admin-panel-kicker">IMPORTAÇÃO</span>
+                <h2>Importar CSV</h2>
+              </div>
+            </header>
+
+            <p className="admin-panel-description">
+              Importe várias apostas de uma vez utilizando o formato CSV suportado pela plataforma.
+            </p>
+
+            <form className="admin-csv-form" onSubmit={handleCsvImport}>
+              <label className="admin-file-input" htmlFor="csvFile">
+                <span className="admin-file-icon">↑</span>
+
+                <strong>{csvFile ? csvFile.name : 'Selecionar arquivo CSV'}</strong>
+
+                <small>
+                  {csvFile ? 'Arquivo pronto para importação' : 'Clique para escolher um arquivo'}
+                </small>
+
+                <input
+                  id="csvFile"
+                  type="file"
+                  accept=".csv,text/csv"
+                  onChange={(event) => setCsvFile(event.target.files?.[0] ?? null)}
+                />
+              </label>
+
+              <button
+                className="admin-secondary-button"
+                type="submit"
+                disabled={importing || !csvFile}
+              >
+                {importing ? 'Importando...' : 'Importar apostas'}
+              </button>
+            </form>
+
+            {importResult && <div className="admin-import-result">{importResult}</div>}
+          </section>
+        </div>
+
+        <section className="admin-panel admin-management-panel">
+          <header className="admin-management-header">
+            <div>
+              <span className="admin-panel-kicker">LIQUIDAÇÃO</span>
+              <h2>Gerenciar resultados</h2>
+
+              <p>Atualize o resultado das apostas registradas na plataforma.</p>
+            </div>
+
+            <span className="admin-bet-count">
+              {bets.length} {bets.length === 1 ? 'aposta' : 'apostas'}
+            </span>
+          </header>
+
+          {bets.length === 0 ? (
+            <div className="admin-empty">
+              <strong>Nenhuma aposta registrada.</strong>
+              <span>As apostas cadastradas aparecerão aqui.</span>
+            </div>
+          ) : (
+            <div className="admin-bet-list">
+              {bets.map((bet) => (
+                <article className="admin-bet-row" key={bet.id}>
+                  <div className="admin-bet-main">
+                    <div className="admin-bet-title">
+                      <strong>{bet.event}</strong>
+
+                      <span className={resultClass(bet.result)}>
+                        {resultOptions.find((option) => option.value === bet.result)?.label}
+                      </span>
+                    </div>
+
+                    <div className="admin-bet-meta">
+                      <span>{bet.selection}</span>
+                      <span>Odd {bet.odds}</span>
+                      <span>{bet.stake}u</span>
+                      <span>{bet.bookmaker}</span>
+                    </div>
+                  </div>
+
+                  <div className="admin-bet-actions">
+                    <select
+                      value={selectedResults[bet.id] ?? bet.result}
+                      onChange={(event) =>
+                        setSelectedResults((current) => ({
+                          ...current,
+                          [bet.id]: event.target.value as BetResult,
+                        }))
+                      }
+                    >
+                      {resultOptions.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+
+                    <button
+                      className="admin-secondary-button"
+                      type="button"
+                      disabled={updatingId === bet.id}
+                      onClick={() => handleUpdateResult(bet.id)}
+                    >
+                      {updatingId === bet.id ? 'Salvando...' : 'Salvar'}
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
   )
 }
